@@ -1,0 +1,117 @@
+{
+  "params": {
+    "S0": 100.0,
+    "K": 100.0,
+    "r": 0.05,
+    "sigma": 0.2,
+    "T": 1.0
+  },
+  "validation": {
+    "call": {
+      "bs_closed_form": 10.45058,
+      "mc": {
+        "plain": {
+          "price": 10.39928,
+          "stderr": 0.03284,
+          "error_vs_bs": -0.05131,
+          "z_score": -1.56
+        },
+        "antithetic": {
+          "price": 10.4122,
+          "stderr": 0.02319,
+          "error_vs_bs": -0.03838,
+          "z_score": -1.66
+        },
+        "control": {
+          "price": 10.43608,
+          "stderr": 0.01256,
+          "error_vs_bs": -0.01451,
+          "z_score": -1.16
+        }
+      }
+    },
+    "put": {
+      "bs_closed_form": 5.57353,
+      "mc": {
+        "plain": {
+          "price": 5.57691,
+          "stderr": 0.01937,
+          "error_vs_bs": 0.00338,
+          "z_score": 0.17
+        },
+        "antithetic": {
+          "price": 5.54882,
+          "stderr": 0.01478,
+          "error_vs_bs": -0.02471,
+          "z_score": -1.67
+        },
+        "control": {
+          "price": 5.55902,
+          "stderr": 0.01256,
+          "error_vs_bs": -0.01451,
+          "z_score": -1.16
+        }
+      }
+    }
+  },
+  "variance_reduction_factor_vs_plain": {
+    "plain": 1.0,
+    "antithetic": 2.01,
+    "control": 6.84
+  },
+  "convergence": {
+    "N": [
+      1000,
+      4000,
+      16000,
+      64000,
+      256000
+    ],
+    "rmse": {
+      "plain": [
+        0.49668,
+        0.26151,
+        0.10937,
+        0.05525,
+        0.02649
+      ],
+      "antithetic": [
+        0.29779,
+        0.14319,
+        0.07698,
+        0.04693,
+        0.01897
+      ],
+      "control": [
+        0.14794,
+        0.08399,
+        0.04212,
+        0.0253,
+        0.01241
+      ]
+    }
+  },
+  "asian_call": {
+    "n_steps": 50,
+    "geometric_closed_form": 5.64106,
+    "arithmetic_mc_plain": {
+      "price": 5.86839,
+      "stderr": 0.01816
+    },
+    "arithmetic_mc_control": {
+      "price": 5.8578,
+      "stderr": 0.0005
+    },
+    "stderr_reduction_x": 36.1
+  },
+  "greeks_call": {
+    "delta": {
+      "mc": 0.638,
+      "bs": 0.6368
+    },
+    "vega": {
+      "mc": 37.5497,
+      "bs": 37.524
+    }
+  }
+}
